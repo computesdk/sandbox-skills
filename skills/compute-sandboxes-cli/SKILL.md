@@ -33,10 +33,9 @@ compute sandboxes create [--order market,blaxel,vercel] [--size small|medium|lar
     [--label <l>] [--image <img>] [--snapshot-id <id>] [--cpus <n>] [--memory-mb <n>]
     [--disk-mb <n>] [--timeout-ms <ms>] [--max-price <usd>/<unit>]
     [--order-type market|limit | --market] [--secret <vaultName>...]
-    [--region-class us-west,us-east] [--region-only]
+    [--region us-west,us-east] [--region-only]
     # compact one-liner by default; -q prints only the ID, --verbose the details
-compute sandboxes quote [--size|--cpus/--memory-mb/--disk-mb] [--region <r>]
-    [--region-class <areas>] [--region-only]
+compute sandboxes quote [--size|--cpus/--memory-mb/--disk-mb] [--region <regions>] [--region-only]
     [--timeout-ms <ms>] [--order-type <t>|--market] [--max-price <usd>/<unit>]
     # dry-run of a create: provider/box, rate, caps, balance, ok or a reason code
 compute sandboxes list [--status creating|running|destroyed] [--limit n] [--cursor c]
@@ -106,7 +105,7 @@ Most commands take `[id]` **optional**: resolution order is explicit `<id>` arg 
 
 ## Sizes and market pricing
 
-- **Regions:** `--region-class` takes standard areas (`us`, `us-east`, `us-central`, `us-south`, `us-west`), one or a comma list in preference order. It is a preference: the router tries providers in those areas first, then the rest of your routing order. Add `--region-only` to fail instead when no listed area fits. Leave both out and your org's region rules apply (by default, no region preference). `--region` on `quote` is a provider's own id (e.g. Vercel `sfo1`), not an area.
+- **Regions:** `--region` takes standard areas (`us`, `us-east`, `us-central`, `us-south`, `us-west`), one or a comma list in preference order. It is a preference: the router tries providers in those areas first, then the rest of your routing order. Add `--region-only` to fail instead when no listed area fits. With exactly one `--provider`, `--region` also takes that provider's own region id: `--provider vercel --region sfo1` places exactly there, and `--provider vercel --region us-west` places on Vercel's us-west id (`sfo1`). Leave `--region` out and your org's region rules apply (by default, no region preference). `--region-class` is the old name and still works.
 - **Platform sizes** are the normal way to say how big a box should be: `small` = 1 vCPU / 2 GB, `medium` = 2 / 4 GB (the default — a size-less, resources-less create lands on medium), `large` = 4 / 8 GB, `xlarge` = 8 / 16 GB. Raw `--cpus`/`--memory-mb`/`--disk-mb` stay for advanced use and can't be combined with `--size`. On a market fill, `get`/`quote` report the requested `size` plus the seller's `box` (provider, the ask's `sizeName`, resources) in `placement`.
 - **Quote before you buy:** `compute sandboxes quote` is a dry-run of the create — it prints the provider and box, order type, rate, cheapest live, reference, est. cost/required hold/balance, cap, and protection limit (one item per line), ending `ok` or a reason code. Nothing is created. Every rate the CLI prints shows all three units, per hour first: `$0.1008/hr · $0.00168/min · $0.000028/s`. **When telling a user the price, quote the per-hour number.** Money amounts (balance, est. cost, holds) print as `$1,234.56`. The same all-units format covers `compute market` prices.
 - **The default order type is `limit`** — with no market cap configured and no `--max-price`, a create fails `market_cap_required`. The normal flow is quote → create with `--max-price` at the quoted rate. `--market` (or `--order-type market`) is the opt-in for filling at the cheapest live price, bounded by the platform protection ceiling (about 3× the size's reference price).
