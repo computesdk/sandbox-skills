@@ -1,6 +1,6 @@
 # sandbox-skills
 
-Current agent skills live in the [ComputeSDK monorepo](https://github.com/computesdk/computesdk/tree/main/skills). The monorepo includes Sandbox Router workflows and direct TypeScript SDK guides for individual sandbox providers.
+Current agent skills live in the [ComputeSDK monorepo](https://github.com/computesdk/computesdk/tree/main/skills). Start with `sandbox-router` for hosted routing through TypeScript, the CLI or REST. Use `computesdk` and the provider's skill for direct SDK integrations.
 
 ```bash
 npx skills add computesdk/computesdk --list
