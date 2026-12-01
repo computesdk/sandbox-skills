@@ -4,7 +4,7 @@ Current agent skills live in the [ComputeSDK monorepo](https://github.com/comput
 
 ```bash
 npx skills add computesdk/computesdk --list
-npx skills add computesdk/computesdk --skill computesdk-router
+npx skills add computesdk/computesdk --skill sandbox-router
 npx skills add computesdk/computesdk --skill computesdk --skill e2b-sandbox
 ```
 
