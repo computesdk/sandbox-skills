@@ -1,8 +1,16 @@
 # sandbox-skills
 
-ComputeSDK provider skills and reference guides for Devin.
+Current agent skills live in the [ComputeSDK monorepo](https://github.com/computesdk/computesdk/tree/main/skills). Start with `sandbox-router` for hosted routing through TypeScript, the CLI or REST. Use `computesdk` and the provider's skill for direct SDK integrations.
 
-## Available Skills
+```bash
+npx skills add computesdk/computesdk --list
+npx skills add computesdk/computesdk --skill sandbox-router
+npx skills add computesdk/computesdk --skill computesdk --skill e2b-sandbox
+```
+
+If you installed from this repo, remove those skills from the same project or global scope and reinstall the ones you use from `computesdk/computesdk`.
+
+## Legacy skills
 
 | Skill | Description |
 |-------|-------------|
@@ -52,31 +60,9 @@ ComputeSDK provider skills and reference guides for Devin.
 | `upstash-sandbox` | Upstash Box provider for ComputeSDK - cloud sandboxes with code execution, filesystem access, and AI agent support |
 | `vercel-sandbox` | Vercel Sandbox provider for ComputeSDK - serverless code execution for Python and Node.js on Vercel's edge network |
 
-## Usage
-
-Install a provider skill with Devin's `skills` command:
-
-```bash
-npx skills add https://github.com/computesdk/sandbox-skills --skill e2b-sandbox
-```
-
-Or use the main ComputeSDK skill for the universal API reference:
-
-```bash
-npx skills add https://github.com/computesdk/sandbox-skills --skill computesdk
-```
-
-For driving the ComputeSDK Platform itself — hosted sandboxes and the Actions CI engine:
-
-```bash
-npx skills add https://github.com/computesdk/sandbox-skills --skill compute-sandboxes-cli
-npx skills add https://github.com/computesdk/sandbox-skills --skill compute-actions-cli
-```
-
-
 ## Contributing
 
-Skills are generated from the [ComputeSDK monorepo](https://github.com/computesdk/computesdk). Update the source documentation there, then regenerate these skill files.
+Submit skill changes to the [ComputeSDK monorepo](https://github.com/computesdk/computesdk/tree/main/skills).
 
 ## License
 
